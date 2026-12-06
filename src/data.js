@@ -49,3 +49,9 @@ export const facebookReels = [
 ]
 
 export const yearly = { title: 'Yearly Reports', items: ['River File', 'Obobahika', 'Logging of Trees'] }
+
+// Short lines under the cell labels (taken from the existing site's copy)
+export const subs = {
+  rivers: 'Peer-reviewed papers, field reports and the Obobahika river journal.',
+  videos: 'Short videos on rivers, barrages and South Asian water diplomacy.',
+}

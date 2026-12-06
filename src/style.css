@@ -211,3 +211,132 @@ img { max-width: 100%; }
 .yearly__title { font-family: var(--boska); font-weight: 400; font-size: clamp(30px, 8.33cqw, 44px); line-height: 1.2; letter-spacing: -1px; }
 .yearly__items { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 0; font-size: 12px; line-height: 1.4; }
 .yearly__items li + li::before { content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 14px; border-radius: 50%; background: var(--red); vertical-align: middle; }
+
+/* ======================================================================
+   Illustrated, animated cells (in the spirit of the reference site)
+   ====================================================================== */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes twinkle { 0%, 100% { transform: scale(.4) rotate(0); opacity: .25; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* shared label + sub line */
+.cell__sub { display: block; margin-top: 8px; max-width: 26em; font-family: var(--jakarta); font-size: 12px; line-height: 1.45; letter-spacing: -.1px; color: var(--text-secondary); text-align: center; }
+.rv__text, .vd__text { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; margin-bottom: 16%; padding-inline: 6%; }
+
+/* ---------- Rivers & Ecology ---------- */
+.cell.rv { position: relative; overflow: hidden; background: linear-gradient(180deg, #f6f3ec 0%, #eef6f8 100%); transition: background .4s; }
+.cell.rv:hover { background: linear-gradient(180deg, #f1f6f3 0%, #dff1f8 100%); }
+.rv__scene, .vd__scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rv__wave--a { animation: rvwave 16s linear infinite; }
+.rv__wave--b { animation: rvwave 10s linear infinite reverse; }
+.rv__wave--c { animation: rvwavec 7s linear infinite; }
+@keyframes rvwave { to { transform: translateX(-480px); } }
+@keyframes rvwavec { to { transform: translateX(-400px); } }
+.rv__boat-pos { transform: translate(90px, 189px); animation: rvdrift 26s ease-in-out infinite alternate; }
+@keyframes rvdrift { from { transform: translate(90px, 189px); } to { transform: translate(330px, 189px); } }
+.rv__boat { transform-box: fill-box; transform-origin: 50% 100%; animation: rvbob 3.6s ease-in-out infinite alternate; }
+@keyframes rvbob { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(3px); } }
+.rv__bird { transform: translate(-40px, 40px); animation: rvfly 26s linear infinite; }
+.rv__bird--1 { --y: 44px; }
+.rv__bird--2 { --y: 62px; animation-delay: -9s; animation-duration: 32s; }
+.rv__bird--3 { --y: 34px; animation-delay: -17s; animation-duration: 38s; }
+@keyframes rvfly { 0% { transform: translate(-40px, var(--y)); } 25% { transform: translate(115px, calc(var(--y) - 8px)); } 50% { transform: translate(240px, var(--y)); } 75% { transform: translate(370px, calc(var(--y) - 8px)); } 100% { transform: translate(520px, var(--y)); } }
+.rv__halo { transform-box: fill-box; transform-origin: center; animation: rvpulse 4s ease-in-out infinite; }
+@keyframes rvpulse { 0%, 100% { transform: scale(1); opacity: .28; } 50% { transform: scale(1.3); opacity: .12; } }
+.rv__reed { transform-box: fill-box; transform-origin: 50% 100%; animation: rvsway 3.4s ease-in-out infinite alternate; }
+.rv__reed--b { animation-delay: -1.6s; }
+@keyframes rvsway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.rv__badge { position: absolute; top: 10px; right: 10px; z-index: 2; width: clamp(64px, 17cqw, 96px); height: auto; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.rv__badge-ring { transform-origin: 50px 50px; animation: spin 18s linear infinite; }
+.rv__drop { transform-box: fill-box; transform-origin: 50% 100%; animation: rvdrop 2.2s ease-in-out infinite; }
+@keyframes rvdrop { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.12); } }
+.rv:hover .rv__badge { transform: scale(1.12) rotate(-10deg); }
+
+/* ---------- Explaining Videos ---------- */
+.cell.vd { position: relative; overflow: hidden; background: #f6f3ec; transition: background .4s; }
+.cell.vd:hover { background: #f3efe3; }
+.vd__ripple { transform-box: fill-box; transform-origin: center; animation: vdripple 2.4s ease-out infinite; opacity: 0; }
+.vd__ripple--2 { animation-delay: .8s; }
+.vd__ripple--3 { animation-delay: 1.6s; }
+@keyframes vdripple { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.3); opacity: 0; } }
+.vd__play { transform-box: fill-box; transform-origin: center; animation: vdpulse 1.3s ease-in-out infinite alternate; }
+@keyframes vdpulse { to { transform: scale(1.08); } }
+.vd__card { transform-box: fill-box; transform-origin: center; animation: vdfloat 5s ease-in-out infinite alternate; }
+.vd__card--2 { animation-duration: 6.2s; animation-delay: -1.8s; }
+.vd__card--3 { animation-duration: 4.4s; animation-delay: -.9s; }
+@keyframes vdfloat { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-9px) rotate(3deg); } }
+.vd__eq rect { transform-box: fill-box; transform-origin: 50% 100%; animation: vdeq .8s ease-in-out infinite alternate; }
+.vd__eq rect:nth-child(2) { animation-delay: -.2s; animation-duration: .65s; }
+.vd__eq rect:nth-child(3) { animation-delay: -.5s; animation-duration: .9s; }
+.vd__eq rect:nth-child(4) { animation-delay: -.1s; animation-duration: .7s; }
+.vd__eq rect:nth-child(5) { animation-delay: -.4s; animation-duration: .85s; }
+.vd__eq rect:nth-child(6) { animation-delay: -.3s; animation-duration: .6s; }
+@keyframes vdeq { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
+.vd__sticker { position: absolute; top: 10px; right: 10px; z-index: 2; width: clamp(64px, 19cqw, 100px); aspect-ratio: 1; display: grid; place-items: center; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.vd__burst { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 24s linear infinite; }
+.vd__sticker-text { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1; text-align: center; }
+.vd__sticker-text b { font-family: var(--boska); font-weight: 400; font-size: clamp(22px, 6.4cqw, 34px); color: var(--red); }
+.vd__sticker-text i { margin-top: 2px; font-style: normal; font-size: clamp(7px, 1.8cqw, 9px); letter-spacing: .1em; text-transform: uppercase; color: var(--neutral-900); }
+.vd:hover .vd__sticker { transform: scale(1.12) rotate(8deg); }
+
+/* ---------- Yearly Reports: confetti + icons ---------- */
+.yearly__card { position: relative; overflow: hidden; }
+.yearly__title, .yearly__items { position: relative; z-index: 1; }
+.confetti { position: absolute; z-index: 0; width: 8px; height: 8px; background: var(--c); opacity: .75; pointer-events: none; animation: confloat 6s ease-in-out infinite alternate; }
+.confetti--dot { border-radius: 50%; width: 7px; height: 7px; }
+.confetti--tri { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.confetti--bar { width: 11px; height: 3px; border-radius: 2px; }
+@keyframes confloat { from { transform: translate(0, 0) rotate(0); } to { transform: translate(5px, -11px) rotate(40deg); } }
+.yearly__items li { display: inline-flex; align-items: center; }
+.yearly__items li + li::before { flex: none; }
+.yicon { width: 16px; height: 16px; margin-right: 5px; flex: none; overflow: visible; }
+.y-w1 { animation: ywave 2s ease-in-out infinite alternate; }
+.y-w2 { animation: ywave 2.6s ease-in-out infinite alternate-reverse; }
+@keyframes ywave { from { transform: translateX(-2.5px); } to { transform: translateX(2.5px); } }
+.y-drop { transform-box: fill-box; transform-origin: 50% 100%; animation: ydrop 2s ease-in-out infinite; }
+@keyframes ydrop { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2.5px) scale(1.08, .95); } }
+.y-tree { transform-box: fill-box; transform-origin: 50% 100%; animation: ytree 2.8s ease-in-out infinite alternate; }
+@keyframes ytree { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.yearly__card:hover .confetti { animation-duration: 2.6s; }
+
+/* ---------- twinkles + sound rings (Media Presence, Books) ---------- */
+.spark { position: absolute; z-index: 0; width: 11px; height: 11px; background: #ffda47; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); pointer-events: none; animation: twinkle 2.8s ease-in-out infinite; }
+.spark--1 { left: 17%; top: 56%; }
+.spark--2 { right: 15%; top: 50%; width: 15px; height: 15px; background: #fff; animation-delay: .9s; }
+.spark--3 { left: 29%; bottom: 12%; background: var(--red); animation-delay: 1.5s; }
+.spark--4 { right: 27%; bottom: 20%; background: var(--primary-300); animation-delay: 2.1s; }
+.spark--b1 { left: 58%; top: 16%; width: 13px; height: 13px; background: var(--red); }
+.spark--b2 { right: 9%; top: 26%; background: #2254d2; animation-delay: 1s; }
+.spark--b3 { left: 60%; bottom: 14%; background: var(--yellow); animation-delay: 1.8s; }
+.media__rings { position: absolute; z-index: 0; left: 50%; bottom: 11.4cqw; width: 0; height: 0; pointer-events: none; }
+.media__rings i { position: absolute; left: -5cqw; top: -5cqw; width: 10cqw; height: 10cqw; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.6); animation: mring 3.2s ease-out infinite; opacity: 0; }
+.media__rings i:nth-child(2) { animation-delay: 1.06s; }
+.media__rings i:nth-child(3) { animation-delay: 2.12s; }
+@keyframes mring { 0% { transform: scale(.5); opacity: .8; } 100% { transform: scale(3.6); opacity: 0; } }
+.media__text { z-index: 1; }
+
+/* ---------- Ticker (between the grid and the footer) ---------- */
+.ticker { flex: none; height: 40px; overflow: hidden; display: flex; align-items: center; background: var(--red); color: #fff; border-top: 1px solid var(--border); }
+.ticker__track { display: inline-flex; flex: none; white-space: nowrap; animation: tick 110s linear infinite; will-change: transform; }
+.ticker:hover .ticker__track, .ticker:focus-within .ticker__track { animation-play-state: paused; }
+.ticker__item { display: inline-flex; align-items: center; padding: 0 22px; font-family: var(--poppins), 'Hind Siliguri', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+.ticker__item b { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.ticker__item em { font-style: normal; opacity: .85; }
+.ticker__item:hover .ticker__text { text-decoration: underline; text-underline-offset: 3px; }
+.ticker__star { width: 12px; height: 12px; margin-right: 22px; flex: none; color: var(--yellow); animation: spin 7s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv *, .vd *, .confetti, .yicon *, .spark, .media__rings i, .ticker__track, .ticker__star { animation: none !important; }
+  .media__rings, .spark { display: none; }
+}
+
+/* ---------- animated microphone icon (Media Presence) ---------- */
+.mic { object-fit: unset; }
+.mic__s { position: absolute; top: 0; height: 100%; background-image: url('/assets/mic.webp'); background-repeat: no-repeat; }
+.mic__bar { transform-origin: 50% var(--cy); animation: micbar var(--d) ease-in-out var(--delay) infinite alternate; }
+@keyframes micbar { 0% { transform: scaleY(.3); } 55% { transform: scaleY(1.22); } 100% { transform: scaleY(.62); } }
+.mic__body { transform-origin: 50% 95%; animation: micsway 2.2s ease-in-out infinite alternate; }
+@keyframes micsway { 0% { transform: rotate(-3.5deg) scale(1); } 100% { transform: rotate(3.5deg) scale(1.05); } }
+.media:hover .mic__bar { animation-duration: calc(var(--d) * .45); }
+.media:hover .mic__body { animation-duration: 1.1s; }
+@media (prefers-reduced-motion: reduce) { .mic__s { animation: none !important; } }

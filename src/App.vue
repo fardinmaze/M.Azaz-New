@@ -1,11 +1,14 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { book, media, yearly, tagline, sections, topicsTop, topicsBottom, footerLinks, menuLinks } from './data.js'
+import { book, media, yearly, tagline, sections, subs, topicsTop, topicsBottom, footerLinks, menuLinks } from './data.js'
 import HeroCover from './components/HeroCover.vue'
 import BooksPanel from './components/BooksPanel.vue'
 import MediaPanel from './components/MediaPanel.vue'
 import TaglineHero from './components/TaglineHero.vue'
 import YearlyReports from './components/YearlyReports.vue'
+import RiversCell from './components/RiversCell.vue'
+import VideosCell from './components/VideosCell.vue'
+import TickerBar from './components/TickerBar.vue'
 import TopicRow from './components/TopicRow.vue'
 
 const search = ref('')
@@ -36,7 +39,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </div>
         <TaglineHero :text="tagline" />
       </div>
-      <a id="rivers" href="#rivers" class="cell cell--rivers g-rivers"><span class="cell__label">{{ sections.rivers }}</span></a>
+      <RiversCell :label="sections.rivers" :sub="subs.rivers" />
       <YearlyReports class="g-yearly" :report="yearly" />
 
       <div class="g-c3top">
@@ -53,7 +56,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </div>
         <BooksPanel :book="book" />
       </div>
-      <a id="videos" href="#videos" class="cell cell--videos g-videos"><span class="cell__label">{{ sections.videos }}</span></a>
+      <VideosCell :label="sections.videos" :sub="subs.videos" />
       <div class="topics g-topics">
         <TopicRow :items="topicsTop" class="topics__top" />
         <div class="topics__video">
@@ -62,6 +65,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         <TopicRow :items="topicsBottom" />
       </div>
     </div>
+
+    <TickerBar />
 
     <footer class="footer">
       <nav class="footer__cell footer__links" aria-label="Footer">

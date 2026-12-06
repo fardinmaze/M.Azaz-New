@@ -4,6 +4,9 @@ defineProps({ book: { type: Object, required: true } })
 
 <template>
   <section id="books" class="books">
+    <span class="spark spark--b1" aria-hidden="true"></span>
+    <span class="spark spark--b2" aria-hidden="true"></span>
+    <span class="spark spark--b3" aria-hidden="true"></span>
     <div class="books__text">
       <h2 class="books__title">{{ book.title }}</h2>
       <p class="books__blurb">{{ book.blurb }}</p>
