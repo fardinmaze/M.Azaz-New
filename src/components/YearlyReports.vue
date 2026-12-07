@@ -1,23 +1,8 @@
 <script setup>
-import { ref } from 'vue'
-// Yearly Reports: the sketch video rests on its first frame (42% opacity). Hovering plays it; after the cursor
-// leaves, the current play runs to the end and it returns to the first frame, paused.
+import { useHoverPlay } from '../hoverPlay.js'
+// Yearly Reports: sketch video at 42% opacity behind the text; rests on its first frame, plays on hover.
 defineProps({ report: { type: Object, required: true } })
-
-const video = ref(null)
-let hovering = false
-const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
-
-const enter = () => {
-  hovering = true
-  if (!reduce) video.value?.play().catch(() => {})
-}
-const leave = () => { hovering = false } // finishes the current play, then rests
-const ended = () => {
-  const v = video.value
-  v.currentTime = 0
-  if (hovering && !reduce) v.play().catch(() => {})
-}
+const { video, enter, leave, ended } = useHoverPlay()
 </script>
 
 <template>

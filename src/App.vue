@@ -1,13 +1,14 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { book, media, yearly, tagline, sections, subs, topicsTop, topicsBottom, footerLinks, menuLinks } from './data.js'
+import { book, media, yearly, tagline, topics, talksTitle, footerLinks, menuLinks } from './data.js'
 import HeroCover from './components/HeroCover.vue'
 import BooksPanel from './components/BooksPanel.vue'
 import MediaPanel from './components/MediaPanel.vue'
 import TaglineHero from './components/TaglineHero.vue'
 import YearlyReports from './components/YearlyReports.vue'
 import TickerBar from './components/TickerBar.vue'
-import TopicRow from './components/TopicRow.vue'
+import TopicsList from './components/TopicsList.vue'
+import TalksCell from './components/TalksCell.vue'
 
 const search = ref('')
 const lang = ref('en')
@@ -37,7 +38,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </div>
         <TaglineHero :text="tagline" />
       </div>
-      <a id="rivers" href="#rivers" class="cell cell--rivers g-rivers"><span class="cell__label">{{ sections.rivers }}</span></a>
+      <div class="g-city" aria-hidden="true"></div>
       <YearlyReports class="g-yearly" :report="yearly" />
 
       <div class="g-c3top">
@@ -54,14 +55,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </div>
         <BooksPanel :book="book" />
       </div>
-      <a id="videos" href="#videos" class="cell cell--videos g-videos"><span class="cell__label">{{ sections.videos }}</span></a>
-      <div class="topics g-topics">
-        <TopicRow :items="topicsTop" class="topics__top" />
-        <div class="topics__video">
-          <video class="topics__video-slot" src="/assets/talks.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Talks in press media"></video>
-        </div>
-        <TopicRow :items="topicsBottom" />
-      </div>
+      <TopicsList class="g-list" :items="topics" />
+      <TalksCell class="g-talks" :title="talksTitle" />
     </div>
 
     <TickerBar />

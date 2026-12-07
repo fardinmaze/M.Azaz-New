@@ -23,7 +23,6 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
       </div>
       <button class="cover__social" :class="{ 'is-open': open }" :aria-expanded="open" aria-controls="social-panel" @click="toggle">
         <span>SOCIAL MEDIA</span>
-        <img src="/assets/chevron-up.svg" alt="" width="20" height="20" />
       </button>
     </div>
     <!-- accordion: grows upward from the SOCIAL MEDIA bar -->

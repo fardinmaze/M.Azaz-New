@@ -18,15 +18,14 @@ export const sections = {
   videos: 'Explaining Videos',
 }
 
-export const topicsTop = ['Fishing Communities', 'Biodiversity', 'Climate & Policy']
-export const topicsBottom = ['Rivers & Wetlands', 'Transboundary Water', 'Fair Cities']
+export const topics = ['Rivers & Wetlands', 'Fair Cities', 'Liberations War', 'Fishing Communities', 'Climate & Policy', 'Biodiversity']
+export const talksTitle = 'Talks of M. Azaz'
 export const footerLinks = ['Privacy Policy', 'Contact', 'About']
 
 export const menuLinks = [
   { label: 'Books', href: '#books' },
-  { label: sections.rivers, href: '#rivers' },
   { label: sections.media, href: '#media' },
-  { label: sections.videos, href: '#videos' },
+  { label: 'Talks', href: '#videos' },
 ]
 
 // Social accordion (opens above the SOCIAL MEDIA bar).
