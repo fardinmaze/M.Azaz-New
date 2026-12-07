@@ -24,6 +24,7 @@ export const footerLinks = ['Privacy Policy', 'Contact', 'About']
 
 export const menuLinks = [
   { label: 'Books', href: '#books' },
+  { label: 'Rivers & Ecology', href: '#rivers' },
   { label: sections.media, href: '#media' },
   { label: 'Talks', href: '#videos' },
 ]
@@ -47,7 +48,16 @@ export const facebookReels = [
   'https://www.facebook.com/reel/3239460379575419',
 ]
 
-export const yearly = { title: 'Yearly Reports', items: ['River File', 'Obobahika', 'Logging of Trees'] }
+export const riversTitle = 'Rivers & Ecology'
+
+// Report covers (from the existing site's research publications)
+export const yearly = {
+  covers: [
+    { src: '/assets/report-obobahika.webp', title: 'অববাহিকা: তিস্তা – একটি নদীর নাম (Obobahika)' },
+    { src: '/assets/report-1.webp', title: 'Stories for a Changing Khulna' },
+    { src: '/assets/report-2.webp', title: 'দূষিত তুরাগে জেলেদের জীবনযুদ্ধ' },
+  ],
+}
 
 // Short lines under the cell labels (taken from the existing site's copy)
 export const subs = {

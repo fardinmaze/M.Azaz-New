@@ -1,10 +1,11 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { book, media, yearly, tagline, topics, talksTitle, footerLinks, menuLinks } from './data.js'
+import { book, media, yearly, riversTitle, tagline, topics, talksTitle, footerLinks, menuLinks } from './data.js'
 import HeroCover from './components/HeroCover.vue'
 import BooksPanel from './components/BooksPanel.vue'
 import MediaPanel from './components/MediaPanel.vue'
 import TaglineHero from './components/TaglineHero.vue'
+import RiversCell from './components/RiversCell.vue'
 import YearlyReports from './components/YearlyReports.vue'
 import TickerBar from './components/TickerBar.vue'
 import TopicsList from './components/TopicsList.vue'
@@ -38,7 +39,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </div>
         <TaglineHero :text="tagline" />
       </div>
-      <div class="g-city" aria-hidden="true"></div>
+      <RiversCell class="g-city" :title="riversTitle" />
       <YearlyReports class="g-yearly" :report="yearly" />
 
       <div class="g-c3top">

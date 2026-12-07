@@ -185,10 +185,6 @@ img { max-width: 100%; }
 
 /* ---------- Yearly Reports (column 2, bottom row) ---------- */
 /* Card geometry and colours read off the Figma screenshot; Figma's design-context call timed out for this node. */
-.yearly { position: relative; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
-.yearly__title { font-family: var(--boska); font-weight: 400; font-size: clamp(30px, 8.33cqw, 44px); line-height: 1.2; letter-spacing: -1px; }
-.yearly__items { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 0; font-size: 12px; line-height: 1.4; }
-.yearly__items li + li::before { content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 14px; border-radius: 50%; background: var(--red); vertical-align: middle; }
 
 /* ======================================================================
    Illustrated, animated cells (in the spirit of the reference site)
@@ -236,10 +232,6 @@ img { max-width: 100%; }
 .media__rings { position: absolute; z-index: 0; left: 58.75cqw; bottom: 7.1cqw; width: 37cqw; aspect-ratio: 1; pointer-events: none; }
 @media (max-width: 699px) { .media__blurb { max-width: 100%; } }
 
-.yearly__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; }
-.yearly__body { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px; }
-.yearly__items a { color: inherit; }
-.yearly__items a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- animated microphone icon (Media Presence) ---------- */
 .mic { object-fit: unset; }
@@ -264,7 +256,6 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .media__mic { animation: none; } }
 
 /* empty middle cell: city sketch video on paper white */
-.g-city { background: #fff; }
 
 /* topic list */
 .tlist { list-style: none; background: var(--primary-50); display: flex; flex-direction: column; border-top: 1px solid var(--primary-300); }
@@ -280,3 +271,28 @@ img { max-width: 100%; }
 .talks__head { flex: none; height: 48px; display: flex; align-items: center; justify-content: center; font-family: var(--zodiak); font-weight: 400; font-size: 20px; letter-spacing: -.25px; color: var(--pressed); }
 .talks__video { flex: 1; min-height: 0; background: #2254d2; padding: 4px; display: flex; }
 .talks__video video { flex: 1; min-width: 0; width: 100%; object-fit: cover; background: #2254d2; }
+
+/* ---------- Rivers & Ecology (centre cell) ---------- */
+.rivers { position: relative; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
+.rivers__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; }
+.rivers__title { position: relative; z-index: 1; padding: 12px; text-align: center; font-family: var(--boska); font-weight: 400; font-size: clamp(36px, 10.4cqw, 64px); line-height: 1.2; letter-spacing: -1px; color: #0c3d1d; }
+
+/* ---------- Yearly Reports (bottom centre) ---------- */
+.yearly { position: relative; overflow: hidden; background: #fff; }
+.yearly__title { position: absolute; z-index: 3; left: 12px; top: calc(24.6cqw - 8px); transform: translateY(-100%); display: flex; flex-direction: column; font-family: var(--jakarta); font-weight: 400; letter-spacing: -.5px; line-height: 1.1; color: var(--primary-600); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.yearly__title span:first-child { font-size: clamp(16px, 4.2cqw, 22px); }
+.yearly__title span:last-child { font-size: clamp(28px, 7.7cqw, 40px); }
+.ycover { position: absolute; display: block; border-radius: 4px; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,.18); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.ycover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.ycover--1 { z-index: 2; left: 4.17cqw; top: 24.6cqw; width: 42.5cqw; height: 66.3cqw; border: 2px solid var(--red); }
+.ycover--2 { z-index: 1; left: 34cqw; top: 28.1cqw; width: 40cqw; height: 62.5cqw; }
+.ycover--3 { z-index: 0; left: 56.5cqw; top: 32.5cqw; width: 40cqw; height: 59.2cqw; }
+.yearly:hover .ycover--1 { transform: translateY(-18px) rotate(-1.5deg); }
+.yearly:hover .ycover--2 { transform: translateY(-24px); }
+.yearly:hover .ycover--3 { transform: translateY(-18px) rotate(1.5deg); }
+/* the heading rides up with the front cover */
+.yearly:hover .yearly__title { transform: translateY(calc(-100% - 18px)); }
+@media (prefers-reduced-motion: reduce) { .ycover, .yearly__title { transition: none; } }
+
+/* Books: text block vertically centred on the left */
+.books__text { align-self: center; }
