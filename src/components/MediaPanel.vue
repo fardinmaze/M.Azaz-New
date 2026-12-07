@@ -26,10 +26,11 @@ const bodyStyle = style([BODY[0], BODY[1]], 0)
 <template>
   <section id="media" class="media">
     <!-- sound rings pulsing out of the microphone, and a few twinkles -->
+    <span class="media__disc" aria-hidden="true">
+      <video src="/assets/media.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </span>
     <span class="media__rings" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="spark spark--1" aria-hidden="true"></span>
     <span class="spark spark--2" aria-hidden="true"></span>
-    <span class="spark spark--3" aria-hidden="true"></span>
     <span class="spark spark--4" aria-hidden="true"></span>
     <div class="media__text">
       <h2 class="media__title">{{ media.title }}</h2>

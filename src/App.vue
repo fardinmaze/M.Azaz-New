@@ -6,8 +6,6 @@ import BooksPanel from './components/BooksPanel.vue'
 import MediaPanel from './components/MediaPanel.vue'
 import TaglineHero from './components/TaglineHero.vue'
 import YearlyReports from './components/YearlyReports.vue'
-import RiversCell from './components/RiversCell.vue'
-import VideosCell from './components/VideosCell.vue'
 import TickerBar from './components/TickerBar.vue'
 import TopicRow from './components/TopicRow.vue'
 
@@ -39,7 +37,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </div>
         <TaglineHero :text="tagline" />
       </div>
-      <RiversCell :label="sections.rivers" :sub="subs.rivers" />
+      <a id="rivers" href="#rivers" class="cell cell--rivers g-rivers"><span class="cell__label">{{ sections.rivers }}</span></a>
       <YearlyReports class="g-yearly" :report="yearly" />
 
       <div class="g-c3top">
@@ -56,7 +54,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </div>
         <BooksPanel :book="book" />
       </div>
-      <VideosCell :label="sections.videos" :sub="subs.videos" />
+      <a id="videos" href="#videos" class="cell cell--videos g-videos"><span class="cell__label">{{ sections.videos }}</span></a>
       <div class="topics g-topics">
         <TopicRow :items="topicsTop" class="topics__top" />
         <div class="topics__video">
