@@ -18,16 +18,17 @@ export const sections = {
   videos: 'Explaining Videos',
 }
 
-export const topics = ['Rivers & Wetlands', 'Fair Cities', 'Liberations War', 'Fishing Communities', 'Climate & Policy', 'Biodiversity']
+// topic rows: [index into i18n topics, route] (same targets as the previous site's theme list)
+export const topicRoutes = ['/research', '/research', '/books', '/research', '/media', '/research']
 export const talksTitle = 'Talks of M. Azaz'
-export const footerLinks = ['Privacy Policy', 'Contact', 'About']
-
-export const menuLinks = [
-  { label: 'Books', href: '#books' },
-  { label: 'Rivers & Ecology', href: '#rivers' },
-  { label: sections.media, href: '#media' },
-  { label: 'Talks', href: '#videos' },
+export const footerLinks = [
+  { label: 'Privacy Policy', to: '#' },
+  { label: 'Contact', to: '#' },
+  { label: 'About', to: '/about' },
 ]
+
+// main menu: same pages as the previous website
+export const menuLinks = [['home', '/'], ['about', '/about'], ['research', '/research'], ['books', '/books'], ['media', '/media']]
 
 // Social accordion (opens above the SOCIAL MEDIA bar).
 // Profile URLs were not supplied: fill in 'profile' to make each logo a link.
@@ -53,9 +54,9 @@ export const riversTitle = 'Rivers & Ecology'
 // Report covers (from the existing site's research publications)
 export const yearly = {
   covers: [
-    { src: '/assets/report-obobahika.webp', title: 'অববাহিকা: তিস্তা – একটি নদীর নাম (Obobahika)' },
-    { src: '/assets/report-1.webp', title: 'Stories for a Changing Khulna' },
-    { src: '/assets/report-2.webp', title: 'দূষিত তুরাগে জেলেদের জীবনযুদ্ধ' },
+    { src: '/assets/report-obobahika.webp', url: 'https://rdrc.info/publication-detail/obobahika-is-the-annual-research-and-advocacy', title: 'অববাহিকা: তিস্তা – একটি নদীর নাম (Obobahika)' },
+    { src: '/assets/report-1.webp', url: 'https://fut.rdrc.info/report01', title: 'Stories for a Changing Khulna' },
+    { src: '/assets/report-2.webp', url: 'https://rdrc.info/publication-detail/duussit-turaage-jeleder-jiibnyuddh', title: 'দূষিত তুরাগে জেলেদের জীবনযুদ্ধ' },
   ],
 }
 

@@ -4,6 +4,7 @@ defineProps({ media: { type: Object, required: true } })
 
 <template>
   <section id="media" class="media">
+    <router-link class="cell-link" to="/media" aria-label="Media presence: talks and press"></router-link>
     <!-- round disc from the design with the media video always playing inside it -->
     <span class="media__disc" aria-hidden="true">
       <video src="/assets/media.mp4" autoplay muted loop playsinline preload="auto"></video>

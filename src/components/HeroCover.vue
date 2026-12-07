@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import SocialPanel from './SocialPanel.vue'
+import { t } from '../i18n'
 
 const open = ref(false)
 const mounted = ref(false) // build the reel frames only after the first open
@@ -18,8 +19,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
     </div>
     <div class="cover__body">
       <div class="cover__top">
-        <h1 class="cover__name">Mohammad<br />Azaz</h1>
-        <p class="cover__role">Researcher · Urban policy advocate · Environmental organizer</p>
+        <h1 class="cover__name">{{ t('name').split(' ')[0] }}<br />{{ t('name').split(' ').slice(1).join(' ') }}</h1>
+        <p class="cover__role">{{ t('tagline') }}</p>
       </div>
       <button class="cover__social" :class="{ 'is-open': open }" :aria-expanded="open" aria-controls="social-panel" @click="toggle">
         <span>SOCIAL MEDIA</span>

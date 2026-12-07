@@ -259,7 +259,7 @@ img { max-width: 100%; }
 
 /* topic list */
 .tlist { list-style: none; background: var(--primary-50); display: flex; flex-direction: column; border-top: 1px solid var(--primary-300); }
-.tlist li { flex: 1 1 0; display: flex; }
+.tlist li { flex: 1 1 0; display: flex; min-height: 52px; }
 .tlist li + li { border-top: 1px solid var(--primary-300); }
 .tlist__row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 32px; font-family: var(--zodiak); font-size: clamp(15px, 4.2cqw, 20px); letter-spacing: -.25px; color: #2f6db5; transition: background .2s, padding .25s; }
 .tlist__row img { flex: none; transition: transform .25s; }
@@ -296,3 +296,12 @@ img { max-width: 100%; }
 
 /* Books: text block vertically centred on the left */
 .books__text { align-self: center; }
+
+/* ---------- links ---------- */
+.media, .rivers, .talks__video { position: relative; }
+.cell-link { position: absolute; inset: 0; z-index: 3; }
+.books__title a, .talks__head a { color: inherit; }
+.books__title a:hover, .talks__head a:hover { font-style: italic; }
+.yearly__title a { display: flex; flex-direction: column; color: inherit; }
+.menu__panel a.router-link-exact-active { background: var(--primary-50); font-style: italic; }
+.btn { display: inline-block; }
