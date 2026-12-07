@@ -7,7 +7,7 @@ defineProps({ items: { type: Array, required: true }, routes: { type: Array, def
     <li v-for="(i, n) in items" :key="i">
       <router-link :to="routes[n] || '/research'" class="tlist__row">
         <span>{{ i }}</span>
-        <img src="/assets/arrow-up-right.svg" alt="" width="24" height="24" />
+        <i class="tlist__arr" aria-hidden="true"></i>
       </router-link>
     </li>
   </ul>

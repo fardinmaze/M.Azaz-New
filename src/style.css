@@ -262,9 +262,6 @@ img { max-width: 100%; }
 .tlist li { flex: 1 1 0; display: flex; min-height: 52px; }
 .tlist li + li { border-top: 1px solid var(--primary-300); }
 .tlist__row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 32px; font-family: var(--zodiak); font-size: clamp(15px, 4.2cqw, 20px); letter-spacing: -.25px; color: #2f6db5; transition: background .2s, padding .25s; }
-.tlist__row img { flex: none; transition: transform .25s; }
-.tlist__row:hover { background: #c9e8fb; padding-left: 40px; }
-.tlist__row:hover img { transform: translate(3px, -3px); }
 
 /* talks */
 .talks { display: flex; flex-direction: column; background: var(--primary-50); border-top: 1px solid var(--primary-300); }
@@ -305,3 +302,10 @@ img { max-width: 100%; }
 .yearly__title a { display: flex; flex-direction: column; color: inherit; }
 .menu__panel a.router-link-exact-active { background: var(--primary-50); font-style: italic; }
 .btn { display: inline-block; }
+
+/* topic rows: red with italic text on hover (as on the previous site's theme list) */
+.tlist__row { transition: background .2s, color .2s; }
+.tlist__row:hover, .tlist__row:focus-visible { background: var(--red); color: var(--primary-50); }
+.tlist__row:hover span, .tlist__row:focus-visible span { font-style: italic; }
+.tlist__arr { flex: none; width: 24px; height: 24px; background: currentColor; -webkit-mask: url('/assets/arrow-up-right.svg') center / contain no-repeat; mask: url('/assets/arrow-up-right.svg') center / contain no-repeat; }
+.tlist__row:hover .tlist__arr, .tlist__row:focus-visible .tlist__arr { -webkit-mask-image: url('/assets/arrow-narrow-right.svg'); mask-image: url('/assets/arrow-narrow-right.svg'); }
